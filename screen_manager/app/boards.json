@@ -158,6 +158,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 27,
@@ -266,6 +267,7 @@
    }
   },
   "own_icons": false,
+  "psram": false,
   "rows": 3,
   "section": {
    "band": 22,
@@ -369,6 +371,7 @@
    }
   },
   "own_icons": false,
+  "psram": false,
   "rows": 3,
   "section": {
    "band": 22,
@@ -388,6 +391,157 @@
   },
   "tier": "lite",
   "wide_slots": true,
+  "width": 320
+ },
+ "checkout/esp32s3box3.yaml": {
+  "added_icons": {
+   "materialdesign_icons": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ],
+   "materialdesign_icons_mini": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ]
+  },
+  "alert": {
+   "line": 19,
+   "title_line": 25
+  },
+  "battery": false,
+  "board": "esp32s3box3",
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 2.4,
+   "model": "ESP32-S3-BOX-3",
+   "name": "Espressif",
+   "order": 34,
+   "recommended": false,
+   "settings": [
+    "media_player",
+    "microphone",
+    "call_ringtone",
+    "do_not_disturb",
+    "call_voice_switching",
+    "microphone_gain",
+    "automatic_gain"
+   ],
+   "status": "new",
+   "touch": "GT911"
+  },
+  "chip": "ESP32-S3",
+  "columns": 2,
+  "dimmable": true,
+  "dpi": 167,
+  "esphome": "2026.11.1",
+  "features": [
+   "speaker",
+   "microphone",
+   "media_player"
+  ],
+  "firmware": "0.73.0",
+  "fonts": {
+   "headline": 21,
+   "icon": 33,
+   "icon_home": 29,
+   "icon_mini": 21,
+   "label": 13,
+   "setpoint": 47,
+   "sublabel": 13,
+   "sublabel_big": 16,
+   "watch_icon": 14,
+   "watch_value": 26
+  },
+  "height": 240,
+  "hotspot": true,
+  "icon_bpp": 2,
+  "inks": 0,
+  "label_weight": 500,
+  "look": "compact",
+  "max_bar_items": 12,
+  "max_pages": 24,
+  "max_tiles": 128,
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "doorbell",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections",
+   "energy_history"
+  ],
+  "orientations": {
+   "landscape": {
+    "columns": 2,
+    "height": 240,
+    "max": [
+     2,
+     3
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 2,
+    "width": 320
+   },
+   "portrait": {
+    "columns": 1,
+    "height": 320,
+    "max": [
+     2,
+     5
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 90,
+    "rows": 4,
+    "width": 240
+   }
+  },
+  "own_icons": true,
+  "psram": true,
+  "rows": 2,
+  "section": {
+   "band": 24,
+   "ink_top": 4,
+   "line": 15,
+   "title_top": 9
+  },
+  "spacing": {
+   "circle": 42,
+   "gap": 7,
+   "gap_y": 4,
+   "margin": 9,
+   "page_bar": 42,
+   "radius": 21,
+   "tile_pad": 9,
+   "top": 42
+  },
+  "tier": "full",
+  "wide_slots": false,
   "width": 320
  },
  "checkout/freenovefnk0104s.yaml": {
@@ -485,6 +639,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 35,
@@ -634,6 +789,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -737,6 +893,7 @@
    }
   },
   "own_icons": false,
+  "psram": false,
   "rows": 3,
   "section": {
    "band": 22,
@@ -923,6 +1080,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -1105,6 +1263,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -1251,6 +1410,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 40,
@@ -1432,6 +1592,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 49,
@@ -1614,6 +1775,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -1796,6 +1958,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -1978,6 +2141,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -2124,6 +2288,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 43,
@@ -2307,6 +2472,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 43,
@@ -2457,6 +2623,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 29,
@@ -2609,6 +2776,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 52,
@@ -2766,6 +2934,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -2913,6 +3082,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 31,
@@ -3099,6 +3269,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 62,
@@ -3282,6 +3453,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -3465,6 +3637,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -3581,6 +3754,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 40,
@@ -3732,6 +3906,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 50,
@@ -3878,6 +4053,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 50,
@@ -4024,6 +4200,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -4170,6 +4347,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -4316,6 +4494,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 43,
@@ -4463,6 +4642,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 31,
@@ -4610,6 +4790,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -4797,6 +4978,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 55,
@@ -4980,6 +5162,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 48,
@@ -5163,6 +5346,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -5309,6 +5493,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 40,
@@ -5489,6 +5674,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 27,
@@ -5597,6 +5783,7 @@
    }
   },
   "own_icons": false,
+  "psram": false,
   "rows": 3,
   "section": {
    "band": 22,
@@ -5700,6 +5887,7 @@
    }
   },
   "own_icons": false,
+  "psram": false,
   "rows": 3,
   "section": {
    "band": 22,
@@ -5719,6 +5907,157 @@
   },
   "tier": "lite",
   "wide_slots": true,
+  "width": 320
+ },
+ "esp32s3box3": {
+  "added_icons": {
+   "materialdesign_icons": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ],
+   "materialdesign_icons_mini": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ]
+  },
+  "alert": {
+   "line": 19,
+   "title_line": 25
+  },
+  "battery": false,
+  "board": "esp32s3box3",
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 2.4,
+   "model": "ESP32-S3-BOX-3",
+   "name": "Espressif",
+   "order": 34,
+   "recommended": false,
+   "settings": [
+    "media_player",
+    "microphone",
+    "call_ringtone",
+    "do_not_disturb",
+    "call_voice_switching",
+    "microphone_gain",
+    "automatic_gain"
+   ],
+   "status": "new",
+   "touch": "GT911"
+  },
+  "chip": "ESP32-S3",
+  "columns": 2,
+  "dimmable": true,
+  "dpi": 167,
+  "esphome": "2026.11.1",
+  "features": [
+   "speaker",
+   "microphone",
+   "media_player"
+  ],
+  "firmware": "0.73.0",
+  "fonts": {
+   "headline": 21,
+   "icon": 33,
+   "icon_home": 29,
+   "icon_mini": 21,
+   "label": 13,
+   "setpoint": 47,
+   "sublabel": 13,
+   "sublabel_big": 16,
+   "watch_icon": 14,
+   "watch_value": 26
+  },
+  "height": 240,
+  "hotspot": true,
+  "icon_bpp": 2,
+  "inks": 0,
+  "label_weight": 500,
+  "look": "compact",
+  "max_bar_items": 12,
+  "max_pages": 24,
+  "max_tiles": 128,
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "doorbell",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections",
+   "energy_history"
+  ],
+  "orientations": {
+   "landscape": {
+    "columns": 2,
+    "height": 240,
+    "max": [
+     2,
+     3
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 2,
+    "width": 320
+   },
+   "portrait": {
+    "columns": 1,
+    "height": 320,
+    "max": [
+     2,
+     5
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 90,
+    "rows": 4,
+    "width": 240
+   }
+  },
+  "own_icons": true,
+  "psram": true,
+  "rows": 2,
+  "section": {
+   "band": 24,
+   "ink_top": 4,
+   "line": 15,
+   "title_top": 9
+  },
+  "spacing": {
+   "circle": 42,
+   "gap": 7,
+   "gap_y": 4,
+   "margin": 9,
+   "page_bar": 42,
+   "radius": 21,
+   "tile_pad": 9,
+   "top": 42
+  },
+  "tier": "full",
+  "wide_slots": false,
   "width": 320
  },
  "freenovefnk0104s": {
@@ -5816,6 +6155,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 35,
@@ -5965,6 +6305,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -6068,6 +6409,7 @@
    }
   },
   "own_icons": false,
+  "psram": false,
   "rows": 3,
   "section": {
    "band": 22,
@@ -6254,6 +6596,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -6436,6 +6779,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -6582,6 +6926,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 40,
@@ -6763,6 +7108,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 49,
@@ -6945,6 +7291,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -7127,6 +7474,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -7309,6 +7657,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -7455,6 +7804,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 43,
@@ -7635,6 +7985,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 27,
@@ -7743,6 +8094,7 @@
    }
   },
   "own_icons": false,
+  "psram": false,
   "rows": 3,
   "section": {
    "band": 22,
@@ -7846,6 +8198,7 @@
    }
   },
   "own_icons": false,
+  "psram": false,
   "rows": 3,
   "section": {
    "band": 22,
@@ -7865,6 +8218,157 @@
   },
   "tier": "lite",
   "wide_slots": true,
+  "width": 320
+ },
+ "packages/esp32s3box3.yaml": {
+  "added_icons": {
+   "materialdesign_icons": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ],
+   "materialdesign_icons_mini": [
+    "F036D",
+    "F03F5",
+    "F03FA",
+    "F0567",
+    "F0568",
+    "F05CB",
+    "F0A45",
+    "F0ED4"
+   ]
+  },
+  "alert": {
+   "line": 19,
+   "title_line": 25
+  },
+  "battery": false,
+  "board": "esp32s3box3",
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 2.4,
+   "model": "ESP32-S3-BOX-3",
+   "name": "Espressif",
+   "order": 34,
+   "recommended": false,
+   "settings": [
+    "media_player",
+    "microphone",
+    "call_ringtone",
+    "do_not_disturb",
+    "call_voice_switching",
+    "microphone_gain",
+    "automatic_gain"
+   ],
+   "status": "new",
+   "touch": "GT911"
+  },
+  "chip": "ESP32-S3",
+  "columns": 2,
+  "dimmable": true,
+  "dpi": 167,
+  "esphome": "2026.11.1",
+  "features": [
+   "speaker",
+   "microphone",
+   "media_player"
+  ],
+  "firmware": "0.73.0",
+  "fonts": {
+   "headline": 21,
+   "icon": 33,
+   "icon_home": 29,
+   "icon_mini": 21,
+   "label": 13,
+   "setpoint": 47,
+   "sublabel": 13,
+   "sublabel_big": 16,
+   "watch_icon": 14,
+   "watch_value": 26
+  },
+  "height": 240,
+  "hotspot": true,
+  "icon_bpp": 2,
+  "inks": 0,
+  "label_weight": 500,
+  "look": "compact",
+  "max_bar_items": 12,
+  "max_pages": 24,
+  "max_tiles": 128,
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "doorbell",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections",
+   "energy_history"
+  ],
+  "orientations": {
+   "landscape": {
+    "columns": 2,
+    "height": 240,
+    "max": [
+     2,
+     3
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 2,
+    "width": 320
+   },
+   "portrait": {
+    "columns": 1,
+    "height": 320,
+    "max": [
+     2,
+     5
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 90,
+    "rows": 4,
+    "width": 240
+   }
+  },
+  "own_icons": true,
+  "psram": true,
+  "rows": 2,
+  "section": {
+   "band": 24,
+   "ink_top": 4,
+   "line": 15,
+   "title_top": 9
+  },
+  "spacing": {
+   "circle": 42,
+   "gap": 7,
+   "gap_y": 4,
+   "margin": 9,
+   "page_bar": 42,
+   "radius": 21,
+   "tile_pad": 9,
+   "top": 42
+  },
+  "tier": "full",
+  "wide_slots": false,
   "width": 320
  },
  "packages/freenovefnk0104s.yaml": {
@@ -7962,6 +8466,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 35,
@@ -8111,6 +8616,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -8214,6 +8720,7 @@
    }
   },
   "own_icons": false,
+  "psram": false,
   "rows": 3,
   "section": {
    "band": 22,
@@ -8400,6 +8907,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -8582,6 +9090,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -8728,6 +9237,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 40,
@@ -8909,6 +9419,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 49,
@@ -9091,6 +9602,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -9273,6 +9785,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -9455,6 +9968,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -9601,6 +10115,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 43,
@@ -9784,6 +10299,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 43,
@@ -9934,6 +10450,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 29,
@@ -10086,6 +10603,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 52,
@@ -10243,6 +10761,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -10390,6 +10909,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 31,
@@ -10576,6 +11096,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 62,
@@ -10759,6 +11280,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -10942,6 +11464,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -11058,6 +11581,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 40,
@@ -11209,6 +11733,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 50,
@@ -11355,6 +11880,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 50,
@@ -11501,6 +12027,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -11647,6 +12174,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -11793,6 +12321,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 43,
@@ -11940,6 +12469,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 31,
@@ -12087,6 +12617,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -12274,6 +12805,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 55,
@@ -12457,6 +12989,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 48,
@@ -12640,6 +13173,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -12786,6 +13320,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 40,
@@ -12969,6 +13504,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 43,
@@ -13119,6 +13655,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 29,
@@ -13271,6 +13808,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 52,
@@ -13428,6 +13966,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -13575,6 +14114,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 31,
@@ -13761,6 +14301,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 62,
@@ -13944,6 +14485,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -14127,6 +14669,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 5,
   "section": {
    "band": 38,
@@ -14243,6 +14786,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 40,
@@ -14394,6 +14938,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 50,
@@ -14540,6 +15085,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 50,
@@ -14686,6 +15232,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -14832,6 +15379,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 41,
@@ -14978,6 +15526,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 43,
@@ -15125,6 +15674,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 31,
@@ -15272,6 +15822,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -15459,6 +16010,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 3,
   "section": {
    "band": 55,
@@ -15642,6 +16194,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 48,
@@ -15825,6 +16378,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 4,
   "section": {
    "band": 41,
@@ -15971,6 +16525,7 @@
    }
   },
   "own_icons": true,
+  "psram": true,
   "rows": 2,
   "section": {
    "band": 40,

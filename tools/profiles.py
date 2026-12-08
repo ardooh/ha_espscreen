@@ -53,7 +53,7 @@ def board_of(name):
     return ENTRIES[str(name).replace(str(ROOT) + '/', '')]
 
 
-def packages_of(path, *, all_variants=False):
+def packages_of(path, *, all_variants=False, overrides=None):
     """The files a file's `packages:` block includes, in its order, resolved against that file's folder."""
     block = re.search(r'^packages:\n(.*?)(?=^[a-z_0-9]+:|\Z)', Path(path).read_text(), re.M | re.S)
     if not block:
@@ -71,19 +71,19 @@ def packages_of(path, *, all_variants=False):
                 found.append(Path(path).parent / include)
         return [item.resolve() for item in found]
     if any('${' in include for include in includes):
-        # A path worked out from the file's own substitutions, as ESPHome does it: the board file's own values, which
-        # a screen's YAML may change when it is built.
-        values = evaluate(substitutions_of(path))
+        # A path worked out from the file's own substitutions (with any outer board/hardware overrides, as ESPHome does).
+        values = evaluate({**substitutions_of(path), **(overrides or {})})
         includes = [_render(include, values, strict=False) for include in includes]
     return [(Path(path).parent / include).resolve() for include in includes]
 
 
-def chain(path, *, all_variants=False):
+def chain(path, *, all_variants=False, overrides=None):
     """A file and everything it includes, depth first: each package's own packages before it, the file itself last.
     That is the order ESPHome merges them in, and the reverse of the order their substitutions win."""
+    child_overrides = {**substitutions_of(path), **(overrides or {})}
     found = []
-    for package in packages_of(path, all_variants=all_variants):
-        for item in chain(package, all_variants=all_variants):
+    for package in packages_of(path, all_variants=all_variants, overrides=overrides):
+        for item in chain(package, all_variants=all_variants, overrides=child_overrides):
             if item not in found:
                 found.append(item)
     found.append(Path(path).resolve())
@@ -212,13 +212,14 @@ def substitutions_in(text):
     return {key: '' if value is None else str(value) for key, value in values.items()}
 
 
-def raw_substitutions(path):
+def raw_substitutions(path, overrides=None):
     """Every substitution a file and its packages define, as written, with the one that wins: the file's own over its
     packages', a later package's over an earlier one's (ESPHome's packages component, "higher-priority sources win")."""
     values = dict(substitutions_of(path))
+    child_overrides = {**values, **(overrides or {})}
     # A package that is not there yet adds nothing; tools/check_packages.py is what says it is missing.
-    for package in reversed([p for p in packages_of(path) if p.exists()]):
-        for key, value in raw_substitutions(package).items():
+    for package in reversed([p for p in packages_of(path, overrides=overrides) if p.exists()]):
+        for key, value in raw_substitutions(package, overrides=child_overrides).items():
             values.setdefault(key, value)
     return values
 
