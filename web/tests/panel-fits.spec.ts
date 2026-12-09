@@ -16,6 +16,11 @@ describe("a wide card's control", () => {
             if (!panelFits(shape, columns, Math.min(2, columns), control)) narrow.add(`${key.slice(9, -5)} ${way} ${columns} ${control}`);
       }
     }
-    expect([...narrow].sort()).toEqual(["hosyond40 landscape 5 brightness", "hosyond40 landscape 5 setpoint", "hosyond40 portrait 3 brightness", "hosyond40 portrait 3 setpoint"]);
+    expect([...narrow].sort()).toEqual([
+      "esp32s3box3 portrait 1 brightness", "esp32s3box3 portrait 1 setpoint",
+      "esp32s3box3 portrait 2 brightness", "esp32s3box3 portrait 2 setpoint",
+      "hosyond40 landscape 5 brightness", "hosyond40 landscape 5 setpoint",
+      "hosyond40 portrait 3 brightness", "hosyond40 portrait 3 setpoint",
+    ]);
   });
 });
