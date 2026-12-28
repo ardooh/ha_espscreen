@@ -187,6 +187,13 @@ class ScreenView:
         # memory for them say so with their camera sizes (boards.json); the firmware that draws them is a
         # separate question the editor asks by version, so an older screen still learns what an update brings.
         screen['pictures'] = bool(picture_question.board_boxes(board_of(screen)))
+        # Whether this screen has PSRAM (e.g. ESP32-S3-BOX-3 has 16 MB PSRAM without features/camera.yaml).
+        screen['psram'] = bool(
+            (screen.get('memory') or {}).get('psram')
+            or ((screen.get('caps') or {}).get('psram_kb') or 0) > 0
+            or SHAPES.get(board_of(screen), {}).get('psram')
+            or screen['pictures']
+        )
         # Its SD card (docs/STORAGE.md): None where the editor has no Storage tab.
         screen['storage'] = self.manager.storage_view(screen)
 

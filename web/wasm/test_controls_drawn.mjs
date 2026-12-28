@@ -34,7 +34,7 @@ for (const [key, board] of Object.entries(boards)) {
         grids.set([width, height, profileOf(board.board), columns, r].join(), { name: `${key.slice(9, -5)} ${way}`, width, height, dpi: board.dpi, board: board.board, columns, rows: r });
   }
 }
-const NARROW = new Set(['hosyond40 landscape 5', 'hosyond40 portrait 3']);
+const NARROW = new Set(['hosyond40 landscape 5', 'hosyond40 portrait 3', 'esp32s3box3 portrait 1', 'esp32s3box3 portrait 2']);
 let drawn = 0;
 const missing = [];
 for (const g of grids.values()) {

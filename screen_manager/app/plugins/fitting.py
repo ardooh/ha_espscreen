@@ -40,8 +40,16 @@ class Fitting:
         # time and give the screen two switches of one name, and ESPHome builds no screen with those.
         if {s['key'] for s in manifest['settings']} & set(core.SHAPES.get(core.board_of(screen), {}).get('catalog', {}).get('settings') or []):
             return 'built_in'
-        # PSRAM: a board that draws camera pictures has it (features/camera.yaml is for PSRAM boards only).
-        if manifest['requires']['psram'] and not screen.get('pictures') and not core.SHAPES.get(core.board_of(screen), {}).get('camera'):
+        # PSRAM: reported by the screen (memory/caps), declared by its board in boards.json, or implied by camera pictures.
+        has_psram = bool(
+            screen.get('psram')
+            or (screen.get('memory') or {}).get('psram')
+            or ((screen.get('caps') or {}).get('psram_kb') or 0) > 0
+            or screen.get('pictures')
+            or core.SHAPES.get(core.board_of(screen), {}).get('psram')
+            or core.SHAPES.get(core.board_of(screen), {}).get('camera')
+        )
+        if manifest['requires']['psram'] and not has_psram:
             return 'psram'
         if self.blocked(entry):
             return 'blocked'
