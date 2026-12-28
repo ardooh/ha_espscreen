@@ -10,7 +10,7 @@ import re
 import yaml
 
 import chip_revision
-from core import REF, REPO, SHAPES, channel, hotspot_name, old_hotspot_name, our_ref, ref
+from core import KNOWN_REPOS, REF, REPO, SHAPES, UPSTREAM_REPO, channel, hotspot_name, old_hotspot_name, our_ref, ref
 from firmware.profile_yaml import ProfileText, esphome_ota, mapping, read_yaml
 
 LOG = logging.getLogger('screen_manager')
@@ -58,7 +58,7 @@ class Edits:
         says nothing while `default` is what it would say anyway (the packages' own default needs no line), and one whose
         substitutions this can't edit safely (an !include, a {...} mapping)."""
         profile = ProfileText(self.profile(name))
-        if 'homeassistant_espscreen' not in profile.text and 'packages/core.yaml' not in profile.text:
+        if not any(r.rsplit('/', 1)[-1] in profile.text for r in KNOWN_REPOS) and 'packages/core.yaml' not in profile.text:
             return False
         if not isinstance(profile.data, dict):
             return False
@@ -109,11 +109,25 @@ class Edits:
             return False
         profile = ProfileText(self.profile(name))
         packages = mapping(profile.data, 'packages')
-        ours = [key for key, entry in packages.items() if isinstance(entry, dict) and REPO in str(entry.get('url', ''))]
+        ours = [key for key, entry in packages.items()
+                if isinstance(entry, dict) and any(r in str(entry.get('url', '')) for r in KNOWN_REPOS)]
         if not ours or any(not our_ref(packages[key].get('ref')) for key in ours):
             return False
+        changed = False
+        url_line = re.compile(rf'(?m)^([ \t]+url:[ \t]*)(["\']?)({re.escape(UPSTREAM_REPO)}(?:\.git)?)\2([ \t]*(?:#.*)?)$')
+        for key in ours:
+            old_url = str(packages[key].get('url', ''))
+            if UPSTREAM_REPO not in old_url:
+                continue
+            new_url = old_url.replace(UPSTREAM_REPO, REPO, 1)
+            expected = deepcopy(profile.data)
+            expected['packages'][key]['url'] = new_url
+            text = profile.text
+            if profile.take((text[:at.start(3)] + new_url + text[at.end(3):] for at in url_line.finditer(text)), expected):
+                packages = mapping(profile.data, 'packages')
+                changed = True
         moving = [key for key in ours if packages[key]['ref'] != branch]
-        line = re.compile(r'(?m)^([ \t]+ref:[ \t]*)(["\']?)(main|dev|screens-v\d+\.\d+\.\d+)\2([ \t]*(?:#.*)?)$')
+        line = re.compile(r'(?m)^([ \t]+ref:[ \t]*)(["\']?)(main|dev|feature/esp32-s3-box-3|screens-v\d+\.\d+\.\d+)\2([ \t]*(?:#.*)?)$')
         for key in moving:
             expected = deepcopy(profile.data)
             expected['packages'][key]['ref'] = branch
@@ -121,9 +135,10 @@ class Edits:
             if not profile.take((text[:at.start(3)] + branch + text[at.end(3):] for at in line.finditer(text)), expected):
                 LOG.warning('%s: its ref could not be changed without changing more, so it builds from %s', name, packages[key]['ref'])
                 return False
-        if moving:
+            changed = True
+        if changed:
             self._save(profile)
-        return self._set_substitution(name, 'GITHUB_REF', branch, default=REF, what='branch') or bool(moving)
+        return self._set_substitution(name, 'GITHUB_REF', branch, default=REF, what='branch') or changed
 
     # ----- Its Wi-Fi hotspot
 

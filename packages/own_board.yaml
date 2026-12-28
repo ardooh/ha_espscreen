@@ -2,7 +2,7 @@
 # (docs/OWN_BOARDS.md). Written by tools/generate_entries.py; do not edit.
 substitutions:
   GITHUB_REF: "main"
-  FONT_DIR: "https://raw.githubusercontent.com/MaxGramser/homeassistant_espscreen/${GITHUB_REF}/fonts"
+  FONT_DIR: "https://raw.githubusercontent.com/ardooh/ha_espscreen/${GITHUB_REF}/fonts"
 
 packages:
   core: !include core.yaml
@@ -10,7 +10,7 @@ packages:
 external_components:
   - source:
       type: git
-      url: https://github.com/MaxGramser/homeassistant_espscreen.git
+      url: https://github.com/ardooh/ha_espscreen.git
       ref: ${GITHUB_REF}
       path: components
     refresh: 0s

@@ -104,11 +104,14 @@ class BuildEnvironment(unittest.IsolatedAsyncioTestCase):
         from firmware import environment
         with patch.object(environment, 'ref', return_value='screens-v0.4.116'):
             self.assertEqual(environment.idf_constraints().split(';'), [
+                'https://github.com/ardooh/ha_espscreen/releases/download/screens-v0.4.116/espidf.constraints.v{VERSION}.txt',
+                'https://github.com/ardooh/ha_espscreen/releases/latest/download/espidf.constraints.v{VERSION}.txt',
                 'https://github.com/MaxGramser/homeassistant_espscreen/releases/download/screens-v0.4.116/espidf.constraints.v{VERSION}.txt',
                 'https://github.com/MaxGramser/homeassistant_espscreen/releases/latest/download/espidf.constraints.v{VERSION}.txt'])
         with patch.object(environment, 'ref', return_value='dev'):
-            self.assertEqual(environment.idf_constraints(),
-                             'https://github.com/MaxGramser/homeassistant_espscreen/releases/latest/download/espidf.constraints.v{VERSION}.txt')
+            self.assertEqual(environment.idf_constraints().split(';'), [
+                'https://github.com/ardooh/ha_espscreen/releases/latest/download/espidf.constraints.v{VERSION}.txt',
+                'https://github.com/MaxGramser/homeassistant_espscreen/releases/latest/download/espidf.constraints.v{VERSION}.txt'])
 
     async def test_limits_of_the_owner_win(self):
         with tempfile.TemporaryDirectory() as tmp:

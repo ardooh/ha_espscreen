@@ -78,7 +78,10 @@ describe("plugins", () => {
     expect(fit(needsPsram, screen("cyd"))).toEqual({ ok: false, reason: "psram" });
     expect(fit(needsPsram, screen("guition"))).toEqual({ ok: true });
     expect(fit(needsPsram, screen("esp32s3box3", { pictures: false, psram: true }))).toEqual({ ok: true });
-    expect(fit(needsPsram, screen("esp32s3box3", { pictures: false, caps: { psram_kb: 16384 } }))).toEqual({ ok: true });
+    expect(fit(needsPsram, screen("esp32s3box3", {
+      pictures: false,
+      caps: { live: false, speaker: true, microphone: true, echo_cancel: false, camera: false, live_tiles: 0, psram_kb: 16384, internal_kb: 180 },
+    }))).toEqual({ ok: true });
   });
 
   it("asks for newer firmware when the add-on says the plugin's API is newer than its own", () => {
