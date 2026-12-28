@@ -36,6 +36,10 @@ namespace profile_jc3248w535 {
 #include "jc3248w535/ui.h"
 static FirmwareUi setup(lv_obj_t *root) { setup_firmware_ui(root); return {lbl_room, lbl_time, page_prev, page_next, page_number, bind_firmware_ui, setup_firmware_cells}; }
 }
+namespace profile_esp32s3box3 {
+#include "esp32s3box3/ui.h"
+static FirmwareUi setup(lv_obj_t *root) { setup_firmware_ui(root); return {lbl_room, lbl_time, page_prev, page_next, page_number, bind_firmware_ui, setup_firmware_cells}; }
+}
 namespace profile_guition {
 #include "guition/ui.h"
 static FirmwareUi setup(lv_obj_t *root) { setup_firmware_ui(root); return {lbl_room, lbl_time, page_prev, page_next, page_number, bind_firmware_ui, setup_firmware_cells}; }
@@ -101,6 +105,7 @@ static const FirmwareProfile firmware_profiles[] = {
 {"hosyond40", "compact", 146, profile_hosyond40::font_pack_size, profile_hosyond40::take_fonts, profile_hosyond40::setup},
 {"jc8012p4a1v3", "standard", 149, profile_jc8012p4a1v3::font_pack_size, profile_jc8012p4a1v3::take_fonts, profile_jc8012p4a1v3::setup},
 {"jc3248w535", "standard", 165, profile_jc3248w535::font_pack_size, profile_jc3248w535::take_fonts, profile_jc3248w535::setup},
+{"esp32s3box3", "compact", 167, profile_esp32s3box3::font_pack_size, profile_esp32s3box3::take_fonts, profile_esp32s3box3::setup},
 {"guition", "standard", 170, profile_guition::font_pack_size, profile_guition::take_fonts, profile_guition::setup},
 {"jc1060p470v2", "standard", 170, profile_jc1060p470v2::font_pack_size, profile_jc1060p470v2::take_fonts, profile_jc1060p470v2::setup},
 {"waveshare7b", "standard", 170, profile_waveshare7b::font_pack_size, profile_waveshare7b::take_fonts, profile_waveshare7b::setup},

@@ -83,6 +83,15 @@
       ]
     },
     {
+      "key": "esp32s3box3",
+      "dpi": 167,
+      "look": "compact",
+      "tier": "full",
+      "boards": [
+        "esp32s3box3"
+      ]
+    },
+    {
       "key": "guition",
       "dpi": 170,
       "look": "standard",
