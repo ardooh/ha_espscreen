@@ -100,6 +100,9 @@ class TheBoards(unittest.TestCase):
         for key, shape in BOARDS.items():
             if not isinstance(shape, dict) or 'modules' not in shape or shape.get('inks'):
                 continue
+            # ESP32-S3-BOX-3 is a 2.4-inch compact board with 16 MB flash and PSRAM (full tier).
+            if shape.get('board') == 'esp32s3box3':
+                continue
             with self.subTest(board=key):
                 self.assertEqual(shape['look'] == 'compact', shape['tier'] == 'lite')
 

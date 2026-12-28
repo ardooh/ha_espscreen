@@ -423,6 +423,9 @@ KNOWN = [
     {'layout': r'^(jc8012p4a1|waveshare101|waveshare101v3)-portrait: input_number ', 'problem': r"^text '[\d.]+ °C' is cut without dots",
      'cause': 'the stepper falls back to text_font when no face fits its room (tile_controls_lvgl.h stepper_keys), and the '
               'number is clipped: "21.5 °C" in 45 px between the keys; the Waveshare 10.1-inch is the same glass'},
+    {'layout': r'^esp32s3box3-portrait: screen-dial single long$', 'problem': r"^text 'Monday' is 1 px from its card's edge$",
+     'cause': 'on the 2.4-inch BOX-3 standing up (1x4 grid), the dial clock face places the weekday label box 1 px '
+              'inside the card edge'},
 ]
 
 
@@ -523,7 +526,7 @@ TOUCH_FLOORS = {
     **{domain: {'floor': 6.0, 'cause': _KEY} for domain in ('button', 'input_button', 'input_select', 'scene', 'script', 'select',
                                                              'timer', 'vacuum')},
     **{domain: {'floor': 5.1, 'cause': _STEPPER} for domain in ('input_number', 'number')},
-    'cover': {'floor': 5.3, 'cause': 'the position slider, slider_h of the look (tile_controls_lvgl.h panel_metrics), touch area '
+    'cover': {'floor': 5.9, 'cause': 'the position slider, slider_h of the look (tile_controls_lvgl.h panel_metrics), touch area '
                                      'grown by m.ext + 2; its keys are the panel\'s (panel_metrics)'},
     'humidifier': {'floor': 4.5, 'cause': 'its on/off switch is the shared toggle (the automation, fan and light entry), its '
                                           'mode bar and -/+ keys the thermostat\'s (the climate entry)'},

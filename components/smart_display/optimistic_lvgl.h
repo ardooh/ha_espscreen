@@ -637,7 +637,8 @@ inline void climate_mode_wish(Tile &t, const std::string &mode) {
   wish(t, humid ? optimistic::Field::HUMIDIFIER_MODE : optimistic::Field::HVAC_MODE, mode, a.service, a.key, a.value);
 }
 
-// A mode picked from climate_modes(t): a preset when presets stand in for HVAC modes, else an HVAC/humidifier/water mode.
+// A mode picked from climate_modes(t): a preset when presets stand in for HVAC modes, else an HVAC/humidifier/water
+// mode.
 inline void climate_chosen_mode_wish(Tile &t, const std::string &mode) {
   if (tile_controls::climate_uses_presets(t))
     wish(t, optimistic::Field::PRESET_MODE, mode, "climate.set_preset_mode", "preset_mode", mode);

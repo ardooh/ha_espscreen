@@ -555,25 +555,25 @@ struct Extra {
     return nullptr;
   }
   bool empty() const {
-    return hvac_modes.empty() && fan_modes.empty() && swing_modes.empty() && preset_modes.empty() &&
-           fan_mode.empty() && swing_mode.empty() && preset_mode.empty() &&
-           hvac_action.empty() && humidifier_mode.empty() && away_mode.empty() && std::isnan(target_low) &&
-           std::isnan(target_high) && options.empty() && option_labels.empty() && forecast.empty() && hours.empty() &&
-           std::isnan(wind) && std::isnan(feels) && wind_unit.empty() && std::isnan(bearing) && std::isnan(pressure) &&
-           std::isnan(visibility) && pressure_unit.empty() && visibility_unit.empty() && rain_unit.empty() &&
-           sunrise.empty() && sunset.empty() && duration.empty() && remaining.empty() && !timer_end &&
-           media_title.empty() && media_artist.empty() && media_album.empty() && media_picture.empty() &&
-           map_mark.empty() && !media_duration && !media_position && !media_position_at && fan_speeds.empty() &&
-           fan_speed.empty() && choices.empty() && room.empty() && !charging && std::isnan(tilt) && action.empty() &&
-           action_data.empty() && action_templates.empty() && state_word.empty() && subtitle.empty() && !subtitle_at &&
-           effect.empty() && option_rows.empty() && number_rows.empty() && lamps.empty() && blinds.empty() &&
-           code_format.empty() && changed_by.empty() && !arm_code_free && !code_saved && !alarm_end && !alarm_delay &&
-           !assumed && activity.empty() && keypad.empty() && media_source.empty() && media_repeat.empty() &&
-           media_sources.empty() && media_shuffle < 0 && !media_skips && !media_features && speaker_flags.empty() &&
-           speaker_volumes.empty() && media_inputs.empty() && media_input.empty() && media_target.empty() &&
-           !has_ground && !ground_known && !media_library && fav_kind.empty() && fav_source.empty() &&
-           fav_mark.empty() && fav_glyph.empty() && !fav_playing && !energy && !calendar && plugin_options.empty() &&
-           plugin_state.empty() && plugin_entity.empty() &&
+    return hvac_modes.empty() && fan_modes.empty() && swing_modes.empty() && preset_modes.empty() && fan_mode.empty() &&
+           swing_mode.empty() && preset_mode.empty() && hvac_action.empty() && humidifier_mode.empty() &&
+           away_mode.empty() && std::isnan(target_low) && std::isnan(target_high) && options.empty() &&
+           option_labels.empty() && forecast.empty() && hours.empty() && std::isnan(wind) && std::isnan(feels) &&
+           wind_unit.empty() && std::isnan(bearing) && std::isnan(pressure) && std::isnan(visibility) &&
+           pressure_unit.empty() && visibility_unit.empty() && rain_unit.empty() && sunrise.empty() && sunset.empty() &&
+           duration.empty() && remaining.empty() && !timer_end && media_title.empty() && media_artist.empty() &&
+           media_album.empty() && media_picture.empty() && map_mark.empty() && !media_duration && !media_position &&
+           !media_position_at && fan_speeds.empty() && fan_speed.empty() && choices.empty() && room.empty() &&
+           !charging && std::isnan(tilt) && action.empty() && action_data.empty() && action_templates.empty() &&
+           state_word.empty() && subtitle.empty() && !subtitle_at && effect.empty() && option_rows.empty() &&
+           number_rows.empty() && lamps.empty() && blinds.empty() && code_format.empty() && changed_by.empty() &&
+           !arm_code_free && !code_saved && !alarm_end && !alarm_delay && !assumed && activity.empty() &&
+           keypad.empty() && media_source.empty() && media_repeat.empty() && media_sources.empty() &&
+           media_shuffle < 0 && !media_skips && !media_features && speaker_flags.empty() && speaker_volumes.empty() &&
+           media_inputs.empty() && media_input.empty() && media_target.empty() && !has_ground && !ground_known &&
+           !media_library && fav_kind.empty() && fav_source.empty() && fav_mark.empty() && fav_glyph.empty() &&
+           !fav_playing && !energy && !calendar && plugin_options.empty() && plugin_state.empty() &&
+           plugin_entity.empty() &&
            !vacuum  // a robot that is not charging and has no rows of its own still has its map and its rooms
 #ifdef SD_MOD_TEXT_CARD
            && !text  // a template tile's rows, even an empty list: "nothing to say" hides the card

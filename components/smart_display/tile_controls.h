@@ -609,22 +609,26 @@ struct WordEntry {
   const char *value;
   uint16_t id;
 };
+
 [[gnu::noinline]] inline const char *find_word(const WordEntry *table, size_t n, const std::string &raw,
                                                const char *fallback) {
   for (size_t i = 0; i < n; ++i)
     if (raw == table[i].value) return screen_text::tr(table[i].id);
   return fallback;
 }
+
 struct ModeEntry {
   const char *name;
   const char *icon;
   uint16_t text;
 };
+
 [[gnu::noinline]] inline const ModeEntry *find_mode(const ModeEntry *table, size_t n, const std::string &mode) {
   for (size_t i = 0; i < n; ++i)
     if (mode == table[i].name) return &table[i];
   return nullptr;
 }
+
 inline std::string climate_setting_text(char kind, std::string raw) {
   using namespace screen_text;
   static constexpr WordEntry fan[] = {{"auto", txt::ha_climate_fan_auto},       {"low", txt::ha_climate_fan_low},
@@ -652,12 +656,9 @@ inline std::string climate_setting_text(char kind, std::string raw) {
 inline const ModeEntry *climate_mode_entry(const std::string &mode) {
   using namespace screen_text;
   static constexpr ModeEntry TABLE[] = {
-      {"off", glyph::POWER, txt::ha_climate_off},
-      {"heat", glyph::FIRE, txt::ha_climate_heat},
-      {"cool", glyph::SNOWFLAKE, txt::ha_climate_cool},
-      {"heat_cool", glyph::HEAT_COOL, txt::ha_climate_heat_cool},
-      {"auto", glyph::AUTO, txt::ha_climate_auto},
-      {"dry", glyph::DRY, txt::ha_climate_dry},
+      {"off", glyph::POWER, txt::ha_climate_off},         {"heat", glyph::FIRE, txt::ha_climate_heat},
+      {"cool", glyph::SNOWFLAKE, txt::ha_climate_cool},   {"heat_cool", glyph::HEAT_COOL, txt::ha_climate_heat_cool},
+      {"auto", glyph::AUTO, txt::ha_climate_auto},        {"dry", glyph::DRY, txt::ha_climate_dry},
       {"fan_only", glyph::FAN, txt::ha_climate_fan_only},
   };
   return find_mode(TABLE, sizeof(TABLE) / sizeof(TABLE[0]), mode);
@@ -671,10 +672,14 @@ inline const char *climate_mode_text(const std::string &mode) {
 inline const char *climate_action_text(const std::string &action) {
   using namespace screen_text;
   static constexpr WordEntry TABLE[] = {
-      {"heating", txt::ha_hvac_action_heating},       {"cooling", txt::ha_hvac_action_cooling},
-      {"idle", txt::ha_hvac_action_idle},             {"off", txt::ha_hvac_action_off},
-      {"drying", txt::ha_hvac_action_drying},         {"fan", txt::ha_hvac_action_fan},
-      {"preheating", txt::ha_hvac_action_preheating}, {"defrosting", txt::ha_hvac_action_defrosting},
+      {"heating", txt::ha_hvac_action_heating},
+      {"cooling", txt::ha_hvac_action_cooling},
+      {"idle", txt::ha_hvac_action_idle},
+      {"off", txt::ha_hvac_action_off},
+      {"drying", txt::ha_hvac_action_drying},
+      {"fan", txt::ha_hvac_action_fan},
+      {"preheating", txt::ha_hvac_action_preheating},
+      {"defrosting", txt::ha_hvac_action_defrosting},
   };
   return find_word(TABLE, sizeof(TABLE) / sizeof(TABLE[0]), action, "");
 }
@@ -1521,8 +1526,7 @@ inline Action key_action(const Tile &t, int command, const std::string &arg = ""
     case HVAC_MODE:
       if (arg.empty()) return {};
       return thermostat_mode_action(t, arg);
-    case PRESET_MODE:
-      return arg.empty() ? Action{} : Action{"climate.set_preset_mode", "preset_mode", arg};
+    case PRESET_MODE: return arg.empty() ? Action{} : Action{"climate.set_preset_mode", "preset_mode", arg};
     case SELECT_PREVIOUS:
     case SELECT_NEXT: {
       std::string option = neighbour_option(t, command == SELECT_NEXT ? 1 : -1);
